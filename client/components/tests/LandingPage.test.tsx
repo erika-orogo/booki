@@ -1,15 +1,22 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import LandingPage from '../LandingPage.tsx'
+
+const mockLoginWithRedirect = vi.fn()
 
 vi.mock('@auth0/auth0-react', () => ({
   useAuth0: () => ({
     isLoading: false,
-    loginWithRedirect: vi.fn(),
+    loginWithRedirect: mockLoginWithRedirect,
   }),
 }))
+
+beforeEach(() => {
+  mockLoginWithRedirect.mockReset()
+})
 
 afterEach(() => {
   cleanup()
@@ -32,5 +39,22 @@ describe('LandingPage', () => {
     ).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Log in' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Sign up' })).toBeTruthy()
+  })
+
+  it('redirects the user to Auth0 sign up when clicking sign up', async () => {
+    render(<LandingPage />)
+
+    const user = userEvent.setup()
+
+    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+
+    expect(mockLoginWithRedirect).toHaveBeenCalledTimes(1)
+
+    expect(mockLoginWithRedirect).toHaveBeenCalledWith({
+      authorizationParams: {
+        screen_hint: 'signup',
+        prompt: 'login',
+      },
+    })
   })
 })
