@@ -57,4 +57,20 @@ describe('LandingPage', () => {
       },
     })
   })
+
+  it('redirects the user to Auth0 login when clicking log in', async () => {
+    render(<LandingPage />)
+
+    const user = userEvent.setup()
+
+    await user.click(screen.getByRole('button', { name: 'Log in' }))
+
+    expect(mockLoginWithRedirect).toHaveBeenCalledTimes(1)
+
+    expect(mockLoginWithRedirect).toHaveBeenCalledWith({
+      authorizationParams: {
+        prompt: 'login',
+      },
+    })
+  })
 })
