@@ -20,6 +20,20 @@ export async function getBook(token: string, id: number): Promise<Book> {
   return response.body as Book
 }
 
+export async function updateFinishedBook(
+  token: string,
+  id: number,
+  rating: number,
+  review: string,
+): Promise<Book> {
+  const response = await request
+    .patch(`${rootURL}/books/${id}`)
+    .set('Authorization', `Bearer ${token}`)
+    .send({ rating, review })
+
+  return response.body as Book
+}
+
 export async function createBook(
   token: string,
   book: { google_books_id: string },
