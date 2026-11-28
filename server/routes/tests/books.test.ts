@@ -382,3 +382,136 @@ describe('DELETE /api/v1/books/:id', () => {
     })
   })
 })
+
+describe('PATCH /api/v1/books/:id', () => {
+  const user = {
+    id: 1,
+    auth0_id: 'auth0|jane',
+    name: 'Jane Doe',
+    email: 'jane.doe@gmail.com',
+  }
+
+  const book = {
+    id: 1,
+    user_id: 1,
+    title: 'Protocols',
+    author: 'Andrew Huberman',
+    status: 'reading',
+    current_page: 120,
+    total_pages: 345,
+    rating: null,
+    review: null,
+  }
+
+  it('updates the status and current page', async () => {
+    vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
+    vi.mocked(bookDb.getBookForUser).mockResolvedValue(book)
+    vi.mocked(bookDb.updateBook).mockResolvedValue(book)
+
+    const res = await request(server)
+      .patch('/api/v1/books/1')
+      .send({ status: 'reading', current_page: 120 })
+
+    expect(res.status).toBe(200)
+    expect(res.body).toEqual(book)
+    expect(bookDb.updateBook).toHaveBeenCalledWith(1, 1, {
+      status: 'reading',
+      current_page: 120,
+    })
+  })
+
+  it('rejects an unknown status', async () => {
+    const res = await request(server)
+      .patch('/api/v1/books/1')
+      .send({ status: 'paused' })
+
+    expect(res.status).toBe(400)
+    expect(bookDb.updateBook).not.toHaveBeenCalled()
+  })
+
+  it('rejects a negative page number', async () => {
+    const res = await request(server)
+      .patch('/api/v1/books/1')
+      .send({ current_page: -5 })
+
+    expect(res.status).toBe(400)
+    expect(bookDb.updateBook).not.toHaveBeenCalled()
+  })
+
+  it('rejects an empty update', async () => {
+    const res = await request(server).patch('/api/v1/books/1').send({})
+
+    expect(res.status).toBe(400)
+    expect(res.body).toEqual({ message: 'Nothing to update' })
+  })
+
+  it('returns 404 when the book is not theirs', async () => {
+    vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
+    vi.mocked(bookDb.getBookForUser).mockResolvedValue(undefined)
+
+    const res = await request(server)
+      .patch('/api/v1/books/9')
+      .send({ status: 'finished' })
+
+    expect(res.status).toBe(404)
+    expect(bookDb.updateBook).not.toHaveBeenCalled()
+  })
+
+  it('rejects a page past the end of the book', async () => {
+    vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
+    vi.mocked(bookDb.getBookForUser).mockResolvedValue(book)
+
+    const res = await request(server)
+      .patch('/api/v1/books/1')
+      .send({ current_page: 346 })
+
+    expect(res.status).toBe(400)
+    expect(bookDb.updateBook).not.toHaveBeenCalled()
+  })
+
+  it('allows any page when the page count is unknown', async () => {
+    const unknownLength = { ...book, total_pages: null }
+    vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
+    vi.mocked(bookDb.getBookForUser).mockResolvedValue(unknownLength)
+    vi.mocked(bookDb.updateBook).mockResolvedValue({
+      ...unknownLength,
+      current_page: 900,
+    })
+
+    const res = await request(server)
+      .patch('/api/v1/books/1')
+      .send({ current_page: 900 })
+
+    expect(res.status).toBe(200)
+  })
+
+  it('rejects a page that is not a whole number', async () => {
+    const res = await request(server)
+      .patch('/api/v1/books/1')
+      .send({ current_page: 12.5 })
+
+    expect(res.status).toBe(400)
+    expect(bookDb.updateBook).not.toHaveBeenCalled()
+  })
+
+  it('rejects a page sent as text', async () => {
+    const res = await request(server)
+      .patch('/api/v1/books/1')
+      .send({ current_page: '150' })
+
+    expect(res.status).toBe(400)
+  })
+
+  it('returns 500 when the database fails', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
+    vi.mocked(bookDb.getBookForUser).mockResolvedValue(book)
+    vi.mocked(bookDb.updateBook).mockRejectedValue(new Error('db down'))
+
+    const res = await request(server)
+      .patch('/api/v1/books/1')
+      .send({ current_page: 200 })
+
+    expect(res.status).toBe(500)
+  })
+})

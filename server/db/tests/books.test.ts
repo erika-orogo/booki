@@ -6,6 +6,7 @@ import {
   getBookForUser,
   getBooksByUserId,
   deleteBook,
+  updateBook,
 } from '../books.ts'
 
 beforeAll(async () => {
@@ -109,5 +110,29 @@ describe('deleteBook', () => {
     const deleted = await deleteBook(999, 1)
 
     expect(deleted).toBe(0)
+  })
+})
+
+describe('updateBook', () => {
+  it('updates the status and current page', async () => {
+    const book = await updateBook(1, 1, {
+      status: 'reading',
+      current_page: 120,
+    })
+
+    expect(book).toMatchObject({
+      id: 1,
+      status: 'reading',
+      current_page: 120,
+    })
+  })
+
+  it("does not update someone else's book", async () => {
+    const book = await updateBook(1, 99, { status: 'reading' })
+
+    expect(book).toBeUndefined()
+
+    const unchanged = await getBookForUser(1, 1)
+    expect(unchanged?.status).toBe('wishlist')
   })
 })
