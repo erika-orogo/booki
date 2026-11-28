@@ -6,6 +6,7 @@ import {
   getBookForUser,
   getBooksByUserId,
   deleteBook,
+  updateFinishedBook,
 } from '../books.ts'
 
 beforeAll(async () => {
@@ -80,6 +81,34 @@ describe('createBook', () => {
 
     const books = await getBooksByUserId(1)
     expect(books).toHaveLength(4)
+  })
+})
+
+describe('updateFinishedBook', () => {
+  it("saves the rating and review on that person's finished book", async () => {
+    const book = await updateFinishedBook(3, 1, 4, 'Updated review.')
+
+    expect(book?.rating).toBe(4)
+    expect(book?.review).toBe('Updated review.')
+    expect(book?.status).toBe('finished')
+  })
+
+  it('does not change a book that is not finished', async () => {
+    const book = await updateFinishedBook(1, 1, 4, 'Updated review.')
+
+    expect(book).toBeUndefined()
+
+    const stored = await getBookForUser(1, 1)
+    expect(stored?.rating).toBeNull()
+  })
+
+  it("does not change someone else's finished book", async () => {
+    const book = await updateFinishedBook(3, 99, 1, 'Not mine.')
+
+    expect(book).toBeUndefined()
+
+    const stored = await getBookForUser(3, 1)
+    expect(stored?.rating).toBe(5)
   })
 })
 
