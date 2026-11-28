@@ -1,6 +1,6 @@
 import request from 'superagent'
 
-import { Book, GoogleBook } from '../../models/book.ts'
+import { Book, BookUpdate, GoogleBook } from '../../models/book.ts'
 
 const rootURL = new URL(`/api/v1`, document.baseURI)
 
@@ -62,4 +62,17 @@ export async function searchBooks(
     .query({ q: query })
 
   return response.body as GoogleBook[]
+}
+
+export async function updateBook(
+  token: string,
+  id: number,
+  changes: BookUpdate,
+): Promise<Book> {
+  const response = await request
+    .patch(`${rootURL}/books/${id}`)
+    .set('Authorization', `Bearer ${token}`)
+    .send(changes)
+
+  return response.body as Book
 }

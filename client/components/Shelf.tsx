@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 
 import { useBooks } from '../hooks/useBooks.ts'
 import { useDeleteBook } from '../hooks/useDeleteBook.ts'
+import BookCover from './BookCover.tsx'
 import type { Book } from '../../models/book.ts'
 
 const statusLabels: Record<string, string> = {
@@ -23,35 +24,6 @@ function Star({ filled }: { filled: boolean }) {
     >
       <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
     </svg>
-  )
-}
-
-function Cover({ book }: { book: Book }) {
-  if (book.cover_url) {
-    return (
-      <img
-        src={book.cover_url}
-        alt=""
-        className="h-[280px] w-[190px] shrink-0 border border-[#2b2724]/40 object-cover"
-      />
-    )
-  }
-
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-[280px] w-[190px] shrink-0 items-center justify-center border border-[#2b2724]/40 bg-[#ddd8ce]"
-    >
-      <svg
-        viewBox="0 0 190 280"
-        className="h-full w-full"
-        stroke="#b7b1a8"
-        strokeWidth="1"
-      >
-        <line x1="0" y1="0" x2="190" y2="280" />
-        <line x1="190" y1="0" x2="0" y2="280" />
-      </svg>
-    </div>
   )
 }
 
@@ -77,7 +49,7 @@ function BookRow({
   return (
     <li className="border-b border-[#2b2724]/40 py-10">
       <div className="flex gap-8">
-        <Cover book={book} />
+        <BookCover book={book} className="h-[280px] w-[190px]" />
 
         <div className="min-w-0 flex-1">
           <Link

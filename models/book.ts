@@ -19,3 +19,9 @@ export interface GoogleBook {
   cover_url: string | null
   total_pages: number | null
 }
+
+export interface BookUpdate {
+  status?: string
+  current_page?: number | null
+  total_pages?: number | null
+}
