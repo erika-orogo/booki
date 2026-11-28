@@ -329,6 +329,75 @@ describe('POST /api/v1/books', () => {
   })
 })
 
+describe('PATCH /api/v1/books/:id', () => {
+  const finishedBook = {
+    ...savedBook,
+    id: 3,
+    status: 'finished',
+    rating: 3,
+    review: 'Updated review.',
+  }
+
+  it("saves the rating and review on the signed-in person's finished book", async () => {
+    vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
+    vi.mocked(bookDb.updateFinishedBook).mockResolvedValue(finishedBook)
+
+    const res = await request(server)
+      .patch('/api/v1/books/3')
+      .send({ rating: 3, review: 'Updated review.' })
+
+    expect(res.status).toBe(200)
+    expect(res.body.review).toBe('Updated review.')
+    expect(bookDb.updateFinishedBook).toHaveBeenCalledWith(
+      3,
+      1,
+      3,
+      'Updated review.',
+    )
+  })
+
+  it('rejects a rating that is not from 1 to 5', async () => {
+    const res = await request(server)
+      .patch('/api/v1/books/3')
+      .send({ rating: 6, review: 'Updated review.' })
+
+    expect(res.status).toBe(400)
+    expect(res.body).toEqual({
+      message: 'Rating must be a whole number from 1 to 5',
+    })
+    expect(bookDb.updateFinishedBook).not.toHaveBeenCalled()
+  })
+
+  it('returns 404 when that person has no finished book with that id', async () => {
+    vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
+    vi.mocked(bookDb.updateFinishedBook).mockResolvedValue(undefined)
+
+    const res = await request(server)
+      .patch('/api/v1/books/3')
+      .send({ rating: 3, review: 'Updated review.' })
+
+    expect(res.status).toBe(404)
+    expect(res.body).toEqual({ message: 'Finished book not found' })
+  })
+
+  it('returns 500 when the database fails', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
+    vi.mocked(bookDb.updateFinishedBook).mockRejectedValue(
+      new Error('database is down'),
+    )
+
+    const res = await request(server)
+      .patch('/api/v1/books/3')
+      .send({ rating: 3, review: 'Updated review.' })
+
+    expect(res.status).toBe(500)
+    expect(res.body).toEqual({
+      message: 'Could not save the rating and review',
+    })
+  })
+})
+
 describe('DELETE /api/v1/books/:id', () => {
   it('deletes a book from the shelf', async () => {
     vi.mocked(userDb.getUserByAuth0Id).mockResolvedValue(user)
