@@ -1,4 +1,5 @@
 import { useAuth0 } from '@auth0/auth0-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 
 import { useBooks } from '../hooks/useBooks.ts'
@@ -122,15 +123,48 @@ export function ShelfView({
   onDelete: (id: number) => void
   isDeleting: boolean
 }) {
+  const [statusFilter, setStatusFilter] = useState('all')
+
+  const filteredBooks =
+    statusFilter === 'all'
+      ? books
+      : books.filter((book) => book.status === statusFilter)
+
   return (
     <section className="w-full">
-      <h1 className="font-display text-[60px] font-bold">My Shelf</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="font-display text-[60px] font-bold">My Shelf</h1>
+
+        <div className="flex items-center gap-3">
+          <label htmlFor="status-filter" className="text-[20px] text-[#3a342e]">
+            Filter by status:
+          </label>
+
+          <select
+            id="status-filter"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+            className="rounded-full border border-[#a8a29a] bg-transparent px-4 py-2 text-[20px] text-[#3a342e]"
+          >
+            <option value="all">All books</option>
+            {Object.entries(statusLabels).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
 
       {books.length === 0 ? (
         <p className="mt-8 text-base text-[#6b6357]">Nothing here yet.</p>
+      ) : filteredBooks.length === 0 ? (
+        <p className="mt-8 text-base text-[#6b6357]">
+          No books with this status.
+        </p>
       ) : (
         <ul className="mt-12">
-          {books.map((book) => (
+          {filteredBooks.map((book) => (
             <BookRow
               key={book.id}
               book={book}

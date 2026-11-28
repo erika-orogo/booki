@@ -38,6 +38,29 @@ const mockBook: Book = {
   review: null,
 }
 
+const mockBooks: Book[] = [
+  mockBook,
+  {
+    ...mockBook,
+    id: 2,
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    status: 'reading',
+    current_page: 50,
+    total_pages: 320,
+  },
+  {
+    ...mockBook,
+    id: 3,
+    title: 'The Psychology of Money',
+    author: 'Morgan Housel',
+    status: 'finished',
+    current_page: 256,
+    total_pages: 256,
+    rating: 5,
+  },
+]
+
 beforeEach(() => {
   mockDeleteBook.mockReset()
 
@@ -110,5 +133,160 @@ describe('Shelf', () => {
 
     expect(mockDeleteBook).toHaveBeenCalledWith(1)
     expect(mockDeleteBook).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('Shelf status filtering', () => {
+  beforeEach(() => {
+    vi.mocked(useBooks).mockReturnValue({
+      data: mockBooks,
+      isPending: false,
+      isError: false,
+    } as unknown as ReturnType<typeof useBooks>)
+  })
+
+  it('shows all books by default', () => {
+    render(
+      <MemoryRouter>
+        <Shelf />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('link', { name: 'Protocols' })).toBeTruthy()
+
+    expect(screen.getByRole('link', { name: 'Atomic Habits' })).toBeTruthy()
+
+    expect(
+      screen.getByRole('link', {
+        name: 'The Psychology of Money',
+      }),
+    ).toBeTruthy()
+  })
+
+  it('filters books by wishlist status', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter>
+        <Shelf />
+      </MemoryRouter>,
+    )
+
+    await user.selectOptions(
+      screen.getByRole('combobox', {
+        name: 'Filter by status:',
+      }),
+      'wishlist',
+    )
+
+    expect(screen.getByRole('link', { name: 'Protocols' })).toBeTruthy()
+
+    expect(screen.queryByRole('link', { name: 'Atomic Habits' })).toBeNull()
+
+    expect(
+      screen.queryByRole('link', {
+        name: 'The Psychology of Money',
+      }),
+    ).toBeNull()
+  })
+
+  it('filters books by reading status', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter>
+        <Shelf />
+      </MemoryRouter>,
+    )
+
+    await user.selectOptions(
+      screen.getByRole('combobox', {
+        name: 'Filter by status:',
+      }),
+      'reading',
+    )
+
+    expect(screen.getByRole('link', { name: 'Atomic Habits' })).toBeTruthy()
+
+    expect(screen.queryByRole('link', { name: 'Protocols' })).toBeNull()
+
+    expect(
+      screen.queryByRole('link', {
+        name: 'The Psychology of Money',
+      }),
+    ).toBeNull()
+  })
+  it('filters books by finished status', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter>
+        <Shelf />
+      </MemoryRouter>,
+    )
+
+    await user.selectOptions(
+      screen.getByRole('combobox', {
+        name: 'Filter by status:',
+      }),
+      'finished',
+    )
+
+    expect(
+      screen.getByRole('link', {
+        name: 'The Psychology of Money',
+      }),
+    ).toBeTruthy()
+
+    expect(screen.queryByRole('link', { name: 'Protocols' })).toBeNull()
+
+    expect(screen.queryByRole('link', { name: 'Atomic Habits' })).toBeNull()
+  })
+  it('shows all books again when the filter is reset', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter>
+        <Shelf />
+      </MemoryRouter>,
+    )
+
+    const filter = screen.getByRole('combobox', {
+      name: 'Filter by status:',
+    })
+
+    await user.selectOptions(filter, 'reading')
+
+    expect(screen.getAllByRole('link')).toHaveLength(1)
+
+    await user.selectOptions(filter, 'all')
+
+    expect(screen.getAllByRole('link')).toHaveLength(3)
+  })
+  it('shows a message when no books match the filter', async () => {
+    const user = userEvent.setup()
+
+    vi.mocked(useBooks).mockReturnValue({
+      data: [mockBook],
+      isPending: false,
+      isError: false,
+    } as unknown as ReturnType<typeof useBooks>)
+
+    render(
+      <MemoryRouter>
+        <Shelf />
+      </MemoryRouter>,
+    )
+
+    await user.selectOptions(
+      screen.getByRole('combobox', {
+        name: 'Filter by status:',
+      }),
+      'finished',
+    )
+
+    expect(screen.getByText('No books with this status.')).toBeTruthy()
+
+    expect(screen.queryAllByRole('link')).toHaveLength(0)
   })
 })
