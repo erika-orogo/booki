@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 
 import { useBook } from '../hooks/useBooks.ts'
@@ -30,6 +31,11 @@ export default function Book() {
   const bookId = Number(id)
   const { data: book, isPending, isError } = useBook(bookId)
   const updateFinishedBook = useUpdateFinishedBook()
+  const [review, setReview] = useState('')
+
+  useEffect(() => {
+    setReview(book?.review ?? '')
+  }, [book?.review])
 
   if (!Number.isInteger(bookId)) {
     return <BookNotFound />
@@ -95,7 +101,7 @@ export default function Book() {
                     updateFinishedBook.mutate({
                       id: book.id,
                       rating: value,
-                      review: book.review ?? '',
+                      review,
                     })
                   }
                 >
@@ -106,7 +112,25 @@ export default function Book() {
           </div>
         ) : null}
 
-        {book.review ? (
+        {isFinished ? (
+          <label className="mt-8 flex items-start gap-4">
+            <span className="pt-3 text-[22px] text-[#1c1a17]">Review:</span>
+            <textarea
+              value={review}
+              onChange={(event) => setReview(event.target.value)}
+              onBlur={() => {
+                if (rating < 1 || review === (book.review ?? '')) return
+                updateFinishedBook.mutate({
+                  id: book.id,
+                  rating,
+                  review,
+                })
+              }}
+              rows={3}
+              className="w-full max-w-xl rounded-2xl border border-[#d6d3d1] bg-white px-4 py-3 text-[18px] text-[#1c1a17] outline-none"
+            />
+          </label>
+        ) : book.review ? (
           <p className="mt-8 max-w-3xl text-[22px] leading-relaxed text-[#1c1a17]">
             {book.review}
           </p>
