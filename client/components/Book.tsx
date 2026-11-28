@@ -1,6 +1,7 @@
 import { useParams } from 'react-router'
 
 import { useBook } from '../hooks/useBooks.ts'
+import { useUpdateFinishedBook } from '../hooks/useUpdateFinishedBook.ts'
 import BookNotFound from './BookNotFound.tsx'
 
 const statusLabels: Record<string, string> = {
@@ -9,10 +10,26 @@ const statusLabels: Record<string, string> = {
   finished: 'Finished',
 }
 
+function Star({ filled }: { filled: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="h-8 w-8"
+      fill={filled ? '#eab308' : 'none'}
+      stroke={filled ? '#eab308' : '#1c1a17'}
+      strokeWidth="1.5"
+    >
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
+    </svg>
+  )
+}
+
 export default function Book() {
   const { id } = useParams()
   const bookId = Number(id)
   const { data: book, isPending, isError } = useBook(bookId)
+  const updateFinishedBook = useUpdateFinishedBook()
 
   if (!Number.isInteger(bookId)) {
     return <BookNotFound />
@@ -27,6 +44,8 @@ export default function Book() {
   }
 
   const status = statusLabels[book.status] ?? book.status
+  const rating = book.rating ?? 0
+  const isFinished = book.status === 'finished'
 
   return (
     <article className="flex w-full flex-col gap-10 md:flex-row">
@@ -53,16 +72,38 @@ export default function Book() {
 
         <p className="mt-1 text-[36px] text-[#6b6357]">{book.author}</p>
 
-        {book.total_pages ? (
+        {book.total_pages && !isFinished ? (
           <p className="mt-8 text-[22px] text-[#3a342e]">
             {book.current_page ?? 0} / {book.total_pages} pages
           </p>
         ) : null}
 
-        {book.rating ? (
-          <p className="mt-4 text-[22px] text-[#3a342e]">
-            Rated {book.rating} out of 5
-          </p>
+        {isFinished ? (
+          <div className="mt-8 flex items-center gap-4">
+            <span className="text-[22px] text-[#1c1a17]">Rating:</span>
+            <div
+              className="flex gap-2"
+              role="img"
+              aria-label={`Rated ${rating} out of 5`}
+            >
+              {[1, 2, 3, 4, 5].map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-label={`Rate ${value} out of 5`}
+                  onClick={() =>
+                    updateFinishedBook.mutate({
+                      id: book.id,
+                      rating: value,
+                      review: book.review ?? '',
+                    })
+                  }
+                >
+                  <Star filled={value <= rating} />
+                </button>
+              ))}
+            </div>
+          </div>
         ) : null}
 
         {book.review ? (

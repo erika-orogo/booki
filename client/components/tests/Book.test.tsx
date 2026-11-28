@@ -10,6 +10,10 @@ vi.mock('../../hooks/useBooks.ts', () => ({
   useBook: vi.fn(),
 }))
 
+vi.mock('../../hooks/useUpdateFinishedBook.ts', () => ({
+  useUpdateFinishedBook: () => ({ mutate: vi.fn() }),
+}))
+
 afterEach(() => {
   cleanup()
 })
