@@ -17,6 +17,10 @@ vi.mock('../../hooks/useBooks.ts', () => ({
   useBook: vi.fn(),
 }))
 
+vi.mock('../../hooks/useUpdateFinishedBook.ts', () => ({
+  useUpdateFinishedBook: () => ({ mutate: vi.fn() }),
+}))
+
 vi.mock('../../hooks/useUpdateBook.ts', () => ({
   useUpdateBook: vi.fn(),
 }))
@@ -299,5 +303,33 @@ describe('Book', () => {
     expect(
       screen.getByRole('heading', { name: 'Book not found!' }),
     ).toBeTruthy()
+  })
+
+  it('shows stars and a review box for a finished book', () => {
+    vi.mocked(useBook).mockReturnValue({
+      data: {
+        id: 3,
+        user_id: 1,
+        title: 'The Selfish Gene',
+        author: 'Richard Dawkins',
+        status: 'finished',
+        current_page: null,
+        total_pages: 544,
+        rating: 3,
+        review: 'Updated review.',
+      },
+      isPending: false,
+      isError: false,
+    } as ReturnType<typeof useBook>)
+
+    mockMutations()
+    renderBook('/books/3')
+
+    expect(screen.getByRole('button', { name: 'Rate 3 out of 5' })).toBeTruthy()
+    expect(screen.getByRole('textbox')).toBeTruthy()
+    expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe(
+      'Updated review.',
+    )
+    expect(screen.queryByText(/pages/)).toBeNull()
   })
 })

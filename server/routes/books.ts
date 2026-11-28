@@ -211,6 +211,58 @@ router.patch('/:id', checkJwt, async (req: JwtRequest, res) => {
   }
 
   const body = req.body ?? {}
+
+  if ('rating' in body || 'review' in body) {
+    const { rating, review } = body
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+      res.status(StatusCodes.BAD_REQUEST).json({
+        message: 'Rating must be a whole number from 1 to 5',
+      })
+      return
+    }
+
+    if (typeof review !== 'string') {
+      res.status(StatusCodes.BAD_REQUEST).json({
+        message: 'Review must be text',
+      })
+      return
+    }
+
+    try {
+      const user = await userDb.getUserByAuth0Id(auth0Id)
+
+      if (!user) {
+        res.status(StatusCodes.NOT_FOUND).json({
+          message: 'User not found',
+        })
+        return
+      }
+
+      const book = await bookDb.updateFinishedBook(
+        bookId,
+        user.id,
+        rating,
+        review.trim(),
+      )
+
+      if (!book) {
+        res.status(StatusCodes.NOT_FOUND).json({
+          message: 'Finished book not found',
+        })
+        return
+      }
+
+      res.json(book)
+    } catch (error) {
+      console.log(error)
+      res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+        message: 'Could not save the rating and review',
+      })
+    }
+    return
+  }
+
   const changes: BookUpdate = {}
 
   if ('status' in body) {

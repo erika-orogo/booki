@@ -29,6 +29,24 @@ export async function createBook(userId: number, book: GoogleBook) {
   return savedBook as Book
 }
 
+export async function updateFinishedBook(
+  bookId: number,
+  userId: number,
+  rating: number,
+  review: string,
+) {
+  const updated = await db('books')
+    .where({ id: bookId, user_id: userId, status: 'finished' })
+    .update({ rating, review })
+
+  if (updated === 0) {
+    return undefined
+  }
+
+  const book = await db('books').where({ id: bookId, user_id: userId }).first()
+  return book as Book | undefined
+}
+
 export async function deleteBook(bookId: number, userId: number) {
   return db('books')
     .where({
