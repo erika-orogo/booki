@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 
@@ -64,6 +64,14 @@ const mockBooks: Book[] = [
 beforeEach(() => {
   mockDeleteBook.mockReset()
 
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute('open', '')
+  }
+
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute('open')
+  }
+
   vi.mocked(useDeleteBook).mockReturnValue({
     mutate: mockDeleteBook,
     isPending: false,
@@ -113,7 +121,7 @@ describe('Shelf', () => {
     expect(screen.getByText('Nothing here yet.')).toBeTruthy()
   })
 
-  it('calls the delete mutation for the selected book', async () => {
+  it('opens the delete confirmation dialog without deleting the book', async () => {
     const user = userEvent.setup()
 
     render(
@@ -126,13 +134,71 @@ describe('Shelf', () => {
       name: 'Delete Protocols',
     })
 
-    expect(deleteButton).toBeTruthy()
     expect(deleteButton.getAttribute('title')).toBe('Delete book')
 
     await user.click(deleteButton)
 
+    const dialog = screen.getByRole('dialog', {
+      name: 'Delete book confirmation',
+    })
+
+    expect(
+      within(dialog).getByText(
+        'Are you sure you want to delete "Protocols" from your shelf?',
+      ),
+    ).toBeTruthy()
+
+    expect(mockDeleteBook).not.toHaveBeenCalled()
+  })
+
+  it('does not delete the book when cancelled', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter>
+        <Shelf />
+      </MemoryRouter>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Delete Protocols' }))
+
+    const dialog = screen.getByRole('dialog', {
+      name: 'Delete book confirmation',
+    })
+
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(mockDeleteBook).not.toHaveBeenCalled()
+
+    expect(screen.getByRole('link', { name: 'Protocols' })).toBeTruthy()
+  })
+
+  it('deletes the selected book when confirmed', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter>
+        <Shelf />
+      </MemoryRouter>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Delete Protocols' }))
+
+    const dialog = screen.getByRole('dialog', {
+      name: 'Delete book confirmation',
+    })
+
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: 'Delete',
+        exact: true,
+      }),
+    )
+
     expect(mockDeleteBook).toHaveBeenCalledWith(1)
     expect(mockDeleteBook).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 })
 
@@ -216,6 +282,7 @@ describe('Shelf status filtering', () => {
       }),
     ).toBeNull()
   })
+
   it('filters books by finished status', async () => {
     const user = userEvent.setup()
 
@@ -242,6 +309,7 @@ describe('Shelf status filtering', () => {
 
     expect(screen.queryByRole('link', { name: 'Atomic Habits' })).toBeNull()
   })
+
   it('shows all books again when the filter is reset', async () => {
     const user = userEvent.setup()
 
@@ -263,6 +331,7 @@ describe('Shelf status filtering', () => {
 
     expect(screen.getAllByRole('link')).toHaveLength(3)
   })
+
   it('shows a message when no books match the filter', async () => {
     const user = userEvent.setup()
 
