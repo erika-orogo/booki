@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 
@@ -46,6 +46,16 @@ const wishlistBook: BookModel = {
   status: 'wishlist',
   current_page: null,
 }
+
+beforeEach(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute('open', '')
+  }
+
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute('open')
+  }
+})
 
 afterEach(() => {
   cleanup()
@@ -112,11 +122,14 @@ describe('Book', () => {
     renderBook()
 
     expect(screen.getByLabelText('Page you are on:')).toBeTruthy()
+
     expect(screen.getByLabelText('Page you are on:')).toHaveProperty(
       'value',
       '120',
     )
+
     expect(screen.getByText('120 / 345')).toBeTruthy()
+
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe(
       '35',
     )
@@ -138,6 +151,7 @@ describe('Book', () => {
     renderBook()
 
     const input = screen.getByLabelText('Page you are on:')
+
     await userEvent.clear(input)
     await userEvent.type(input, '150')
     await userEvent.tab()
@@ -154,14 +168,17 @@ describe('Book', () => {
     renderBook()
 
     const input = screen.getByLabelText('Page you are on:')
+
     await userEvent.clear(input)
     await userEvent.type(input, '400')
     await userEvent.tab()
 
     expect(updateBook).not.toHaveBeenCalled()
+
     expect(screen.getByRole('alert').textContent).toBe(
       'This book only has 345 pages.',
     )
+
     expect(screen.getByText('120 / 345')).toBeTruthy()
   })
 
@@ -171,11 +188,13 @@ describe('Book', () => {
     renderBook()
 
     const input = screen.getByLabelText('Page you are on:')
+
     await userEvent.clear(input)
     await userEvent.type(input, '12.5')
     await userEvent.tab()
 
     expect(updateBook).not.toHaveBeenCalled()
+
     expect(screen.getByRole('alert').textContent).toBe(
       'Enter a whole page number of 0 or more.',
     )
@@ -187,6 +206,7 @@ describe('Book', () => {
     renderBook()
 
     const input = screen.getByLabelText('Page you are on:')
+
     await userEvent.clear(input)
     await userEvent.tab()
 
@@ -200,6 +220,7 @@ describe('Book', () => {
     renderBook()
 
     const input = screen.getByLabelText('Page you are on:')
+
     await userEvent.clear(input)
     await userEvent.type(input, '200{Escape}')
     await userEvent.tab()
@@ -214,6 +235,7 @@ describe('Book', () => {
     renderBook()
 
     const input = screen.getByLabelText('Page you are on:')
+
     await userEvent.clear(input)
     await userEvent.type(input, '120{Enter}')
 
@@ -226,10 +248,12 @@ describe('Book', () => {
     renderBook()
 
     const input = screen.getByLabelText('Page you are on:')
+
     await userEvent.clear(input)
     await userEvent.type(input, '345')
 
     expect(screen.getByText('345 / 345')).toBeTruthy()
+
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe(
       '100',
     )
@@ -259,6 +283,7 @@ describe('Book', () => {
     renderBook()
 
     expect(screen.getByText('0 / 345')).toBeTruthy()
+
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe(
       '0',
     )
@@ -267,11 +292,13 @@ describe('Book', () => {
   it('locks the status dropdown while a save is in flight', () => {
     mockBook(readingBook)
     mockMutations()
+
     vi.mocked(useUpdateBook).mockReturnValue({
       mutate: updateBook,
       isError: false,
       isPending: true,
     } as unknown as ReturnType<typeof useUpdateBook>)
+
     renderBook()
 
     expect(screen.getByLabelText('Status')).toHaveProperty('disabled', true)
@@ -285,14 +312,72 @@ describe('Book', () => {
     expect(screen.getByText('Could not update the book.')).toBeTruthy()
   })
 
-  it('asks to delete the book', async () => {
+  it('opens the delete confirmation dialog without deleting the book', async () => {
+    const user = userEvent.setup()
+
     mockBook(wishlistBook)
     mockMutations()
     renderBook()
 
-    await userEvent.click(screen.getByText('Delete book'))
+    await user.click(screen.getByRole('button', { name: 'Delete book' }))
+
+    const dialog = screen.getByRole('dialog', {
+      name: 'Delete book confirmation',
+    })
+
+    expect(
+      within(dialog).getByText(
+        'Are you sure you want to delete "Protocols" from your shelf?',
+      ),
+    ).toBeTruthy()
+
+    expect(deleteBook).not.toHaveBeenCalled()
+  })
+
+  it('does not delete the book when cancelled', async () => {
+    const user = userEvent.setup()
+
+    mockBook(wishlistBook)
+    mockMutations()
+    renderBook()
+
+    await user.click(screen.getByRole('button', { name: 'Delete book' }))
+
+    const dialog = screen.getByRole('dialog', {
+      name: 'Delete book confirmation',
+    })
+
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(deleteBook).not.toHaveBeenCalled()
+
+    expect(screen.getByRole('heading', { name: 'Protocols' })).toBeTruthy()
+  })
+
+  it('deletes the selected book when confirmed', async () => {
+    const user = userEvent.setup()
+
+    mockBook(wishlistBook)
+    mockMutations()
+    renderBook()
+
+    await user.click(screen.getByRole('button', { name: 'Delete book' }))
+
+    const dialog = screen.getByRole('dialog', {
+      name: 'Delete book confirmation',
+    })
+
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: 'Delete',
+        exact: true,
+      }),
+    )
 
     expect(deleteBook).toHaveBeenCalledWith(1, expect.any(Object))
+    expect(deleteBook).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 
   it('shows book not found when the book cannot be loaded', () => {
@@ -327,9 +412,11 @@ describe('Book', () => {
 
     expect(screen.getByRole('button', { name: 'Rate 3 out of 5' })).toBeTruthy()
     expect(screen.getByRole('textbox')).toBeTruthy()
+
     expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe(
       'Updated review.',
     )
+
     expect(screen.queryByText(/pages/)).toBeNull()
   })
 })
