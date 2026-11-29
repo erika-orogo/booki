@@ -134,9 +134,9 @@ export default function Book() {
 
   return (
     <article className="flex w-full flex-col">
-      <div className="flex gap-9">
+      <div className="book-row flex gap-9">
         <div className="flex w-[186px] shrink-0 flex-col gap-9">
-          <BookCover book={book} className="h-[266px] w-[186px]" />
+          <BookCover book={book} className="book-cover h-[266px] w-[186px]" />
 
           <div className="relative w-fit">
             <label htmlFor="book-status" className="sr-only">
@@ -167,10 +167,10 @@ export default function Book() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-5xl leading-tight text-ink">
+          <h1 className="book-title font-display text-5xl leading-tight text-ink">
             {book.title}
           </h1>
-          <p className="mt-2 text-3xl text-ink/80">{book.author}</p>
+          <p className="book-author mt-2 text-3xl text-ink/80">{book.author}</p>
 
           {book.status === 'reading' ? (
             <div className="mt-8">

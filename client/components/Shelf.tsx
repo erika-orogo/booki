@@ -49,17 +49,17 @@ function BookRow({
 
   return (
     <li className="border-b border-gold/60 py-10">
-      <div className="flex gap-8">
-        <BookCover book={book} className="h-[280px] w-[190px]" />
+      <div className="shelf-row flex gap-8">
+        <BookCover book={book} className="shelf-cover h-[280px] w-[190px]" />
 
         <div className="min-w-0 flex-1">
           <Link
             to={`/books/${book.id}`}
-            className="font-display text-5xl leading-tight text-ink"
+            className="shelf-title font-display text-5xl leading-tight text-ink"
           >
             {book.title}
           </Link>
-          <p className="mt-1 text-2xl text-ink/80">{book.author}</p>
+          <p className="shelf-author mt-1 text-2xl text-ink/80">{book.author}</p>
 
           {book.status === 'reading' && book.total_pages ? (
             <div className="mt-5 w-full max-w-[654px]">
@@ -133,7 +133,7 @@ export function ShelfView({
   return (
     <section className="w-full">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-5xl font-bold text-ink">My Shelf</h1>
+        <h1 className="shelf-heading font-display text-5xl font-bold text-ink">My Shelf</h1>
 
         <div className="flex items-center gap-3">
           <label htmlFor="status-filter" className="text-lg text-ink">
@@ -191,7 +191,7 @@ export default function Shelf() {
   if (isLoading || (isAuthenticated && isPending)) {
     return (
       <section className="w-full">
-        <h1 className="font-display text-5xl font-bold text-ink">My Shelf</h1>
+        <h1 className="shelf-heading font-display text-5xl font-bold text-ink">My Shelf</h1>
         <p className="mt-8 text-lg text-ink">Loading your shelf...</p>
       </section>
     )
@@ -201,7 +201,7 @@ export default function Shelf() {
     console.log('Shelf error:', error)
     return (
       <section className="w-full">
-        <h1 className="font-display text-5xl font-bold text-ink">My Shelf</h1>
+        <h1 className="shelf-heading font-display text-5xl font-bold text-ink">My Shelf</h1>
         <p className="mt-8 text-lg text-terra">
           Something went wrong loading your shelf.
         </p>
