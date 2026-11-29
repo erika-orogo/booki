@@ -230,7 +230,7 @@ describe('AddBook', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Add to shelf' }))
 
     expect(
-      screen.getByRole('heading', { name: 'A book for the shelf' }),
+      screen.getByRole('heading', { name: 'What will you discover next?' }),
     ).toBeTruthy()
     expect(screen.getByText('Database error. Book was not added.')).toBeTruthy()
     expect(screen.queryByRole('heading', { name: 'My Shelf' })).toBeNull()
