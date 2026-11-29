@@ -22,7 +22,7 @@ export default function LandingPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-cream font-sans text-ink antialiased">
-      <header className="flex items-center justify-between gap-6 border-b border-gold/60 px-8 py-6">
+      <header className="flex items-center justify-between gap-6 border-b border-gold/60 bg-cream px-8 py-6">
         <p className="font-display text-3xl font-bold leading-none">Booki</p>
         <nav className="flex shrink-0 items-center gap-6 text-lg">
           <button
@@ -44,20 +44,21 @@ export default function LandingPage() {
         </nav>
       </header>
 
-      <main className="flex flex-1 items-center px-8">
-        <div className="w-full max-w-4xl">
-          <h1 className="font-display text-[44px] leading-[1.05] md:text-[56px] lg:text-[68px]">
-            A home for all your books.
+      <main className="relative">
+        <img src="/landing-extended.jpg" alt="" className="block w-full" />
+        <div className="absolute inset-x-0 top-0 px-[4vw] pt-[3.5vw] text-center">
+          <h1 className="whitespace-nowrap font-display text-[5.4vw] leading-tight [text-shadow:0_0_2px_#F8E7C0,0_1px_1px_#6B4125]">
+            Home for your books
           </h1>
-          <p className="mt-5 max-w-3xl text-xl leading-snug md:text-2xl lg:text-[30px]">
-            {
-              'Books you own, stories you\u2019ve loved, and adventures yet to come.'
-            }
+          <p className="mt-[1.4vw] text-[2.5vw] leading-snug [text-shadow:0_0_2px_#F8E7C0,0_1px_1px_#6B4125]">
+            Books you own, stories you've loved,
+            <br />
+            and adventures yet to come.
           </p>
         </div>
       </main>
 
-      <footer className="border-t border-gold px-8 py-4">
+      <footer className="border-t border-gold bg-cream px-8 py-4">
         <p className="font-display text-lg">Booki</p>
       </footer>
     </div>
