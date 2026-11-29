@@ -54,7 +54,7 @@ export default function AddBook() {
       )}
 
       <h1 className="font-display text-5xl font-bold text-ink">
-        A book for the shelf
+        What will you discover next?
       </h1>
 
       <form

@@ -71,7 +71,7 @@ describe('AddBook', () => {
     renderAddBook()
 
     expect(
-      screen.getByRole('heading', { name: 'A book for the shelf' }),
+      screen.getByRole('heading', { name: 'What will you discover next?' }),
     ).toBeTruthy()
 
     expect(screen.getByLabelText('Search for a book')).toBeTruthy()
