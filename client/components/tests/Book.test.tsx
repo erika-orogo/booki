@@ -107,6 +107,14 @@ describe('Book', () => {
     expect(screen.getByText('Delete book')).toBeTruthy()
   })
 
+  it('says No Book Cover when the book has no cover', () => {
+    mockBook({ ...wishlistBook, cover_url: null })
+    mockMutations()
+    renderBook()
+
+    expect(screen.getByText('No Book Cover')).toBeTruthy()
+  })
+
   it('hides the reading progress when the book is not being read', () => {
     mockBook(wishlistBook)
     mockMutations()

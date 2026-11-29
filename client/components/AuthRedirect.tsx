@@ -57,14 +57,18 @@ export default function AuthRedirect() {
 
   if (error) {
     return (
-      <div className="p-8">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-cream font-sans text-xl text-ink">
         <p role="alert">{error}</p>
-        <button type="button" onClick={() => window.location.reload()}>
+        <button type="button" className="text-terra" onClick={() => window.location.reload()}>
           Try again
         </button>
       </div>
     )
   }
 
-  return <p className="p-8">Setting up your account...</p>
+  return (
+    <p className="flex min-h-screen items-center justify-center bg-cream font-sans text-xl text-ink">
+      Setting up your account...
+    </p>
+  )
 }

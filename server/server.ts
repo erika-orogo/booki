@@ -2,7 +2,6 @@ import express from 'express'
 import * as Path from 'node:path'
 
 import bookRoutes from './routes/books.ts'
-import fruitRoutes from './routes/fruits.ts'
 import userRoutes from './routes/users'
 
 const server = express()
@@ -10,7 +9,6 @@ const server = express()
 server.use(express.json())
 
 server.use('/api/v1/books', bookRoutes)
-server.use('/api/v1/fruits', fruitRoutes)
 
 server.use('/api/v1/users', userRoutes)
 

@@ -30,13 +30,10 @@ describe('LandingPage', () => {
     // console.log(screen.getByRole('heading').textContent)
 
     expect(
-      screen.getByRole('heading', { name: 'A home for all your books' }),
+      screen.getByRole('heading', { name: 'Home for your books' }),
     ).toBeTruthy()
-    expect(
-      screen.getByText(
-        'Books you own, stories you’ve loved, and adventures yet to come.',
-      ),
-    ).toBeTruthy()
+    expect(screen.getByText(/Books you own, stories you've loved,/)).toBeTruthy()
+    expect(screen.getByText(/and adventures yet to come/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Log in' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Sign up' })).toBeTruthy()
   })

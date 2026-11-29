@@ -20,8 +20,8 @@ function Star({ filled }: { filled: boolean }) {
       viewBox="0 0 24 24"
       aria-hidden="true"
       className="h-9 w-9"
-      fill={filled ? '#eab308' : 'none'}
-      stroke={filled ? '#eab308' : '#6b6357'}
+      fill={filled ? '#E0B15A' : 'none'}
+      stroke={filled ? '#E0B15A' : '#6B4125'}
       strokeWidth="1.5"
     >
       <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
@@ -49,28 +49,28 @@ function BookRow({
       : 0
 
   return (
-    <li className="border-b border-[#2b2724]/40 py-10">
-      <div className="flex gap-8">
-        <BookCover book={book} className="h-[280px] w-[190px]" />
+    <li className="border-b border-gold/60 py-10">
+      <div className="shelf-row flex gap-8">
+        <BookCover book={book} className="shelf-cover h-[280px] w-[190px]" />
 
         <div className="min-w-0 flex-1">
           <Link
             to={`/books/${book.id}`}
-            className="font-display text-[64px] leading-[1.05] hover:text-[#6d28d9]"
+            className="shelf-title font-display text-5xl leading-tight text-ink"
           >
             {book.title}
           </Link>
-          <p className="mt-0.5 text-[36px] text-[#6b6357]">{book.author}</p>
+          <p className="shelf-author mt-1 text-2xl text-ink/80">{book.author}</p>
 
           {book.status === 'reading' && book.total_pages ? (
             <div className="mt-5 w-full max-w-[654px]">
-              <div className="h-[36px] w-full border border-[#1c1a17]">
+              <div className="h-9 w-full border border-ink">
                 <div
-                  className="h-full bg-[#595959]"
+                  className="h-full bg-terra"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <p className="mt-2 text-[22px] tracking-[0.06em] text-[#3a342e]">
+              <p className="mt-2 text-lg text-ink">
                 {book.current_page ?? 0} / {book.total_pages}
               </p>
             </div>
@@ -87,18 +87,17 @@ function BookRow({
               ))}
             </div>
           ) : null}
-        </div>
-
-        <div className="flex shrink-0 items-start gap-2 pt-3 text-[22px] tracking-[0.1em] text-[#3a342e]">
-          <span>{status}</span>
-          <svg
-            viewBox="0 0 10 6"
-            aria-hidden="true"
-            className="mt-2 h-[7px] w-[11px]"
-            fill="#3a342e"
+          <span
+            className={`mt-4 inline-block rounded-full px-4 py-1 text-base ${
+              book.status === 'finished'
+                ? 'bg-gold text-ink'
+                : book.status === 'reading'
+                  ? 'bg-terra text-cream'
+                  : 'border border-gold bg-pale text-ink'
+            }`}
           >
-            <path d="M0 0h10L5 6z" />
-          </svg>
+            {status}
+          </span>
         </div>
 
         <DeleteBookDialog
@@ -135,33 +134,43 @@ export function ShelfView({
   return (
     <section className="w-full">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-[60px] font-bold">My Shelf</h1>
+        <h1 className="shelf-heading font-display text-5xl font-bold text-ink">My Shelf</h1>
 
         <div className="flex items-center gap-3">
-          <label htmlFor="status-filter" className="text-[20px] text-[#3a342e]">
+          <label htmlFor="status-filter" className="text-lg text-ink">
             Filter by status:
           </label>
 
-          <select
-            id="status-filter"
-            value={statusFilter}
-            onChange={(event) => setStatusFilter(event.target.value)}
-            className="rounded-full border border-[#a8a29a] bg-transparent px-4 py-2 text-[20px] text-[#3a342e]"
-          >
-            <option value="all">All books</option>
-            {Object.entries(statusLabels).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="status-filter"
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+              className="appearance-none rounded-full border border-gold bg-cream py-2 pl-5 pr-10 text-lg text-ink"
+            >
+              <option value="all">All books</option>
+              {Object.entries(statusLabels).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <svg
+              viewBox="0 0 10 6"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 h-2 w-3 -translate-y-1/2"
+              fill="#6B4125"
+            >
+              <path d="M0 0h10L5 6z" />
+            </svg>
+          </div>
         </div>
       </div>
 
       {books.length === 0 ? (
-        <p className="mt-8 text-base text-[#6b6357]">Nothing here yet.</p>
+        <p className="mt-8 text-lg text-ink">Nothing here yet.</p>
       ) : filteredBooks.length === 0 ? (
-        <p className="mt-8 text-base text-[#6b6357]">
+        <p className="mt-8 text-lg text-ink">
           No books with this status.
         </p>
       ) : (
@@ -193,8 +202,8 @@ export default function Shelf() {
   if (isLoading || (isAuthenticated && isPending)) {
     return (
       <section className="w-full">
-        <h1 className="font-display text-[60px] font-bold">My Shelf</h1>
-        <p className="mt-8 text-[22px] text-[#6b6357]">Loading your shelf...</p>
+        <h1 className="shelf-heading font-display text-5xl font-bold text-ink">My Shelf</h1>
+        <p className="mt-8 text-lg text-ink">Loading your shelf...</p>
       </section>
     )
   }
@@ -203,8 +212,8 @@ export default function Shelf() {
     console.log('Shelf error:', error)
     return (
       <section className="w-full">
-        <h1 className="font-display text-[60px] font-bold">My Shelf</h1>
-        <p className="mt-8 text-[22px] text-[#b91c1c]">
+        <h1 className="shelf-heading font-display text-5xl font-bold text-ink">My Shelf</h1>
+        <p className="mt-8 text-lg text-terra">
           Something went wrong loading your shelf.
         </p>
       </section>
@@ -214,7 +223,7 @@ export default function Shelf() {
   return (
     <>
       {deleteBookMutation.isError && (
-        <p role="alert" className="mb-4 text-red-600">
+        <p role="alert" className="mb-4 text-terra">
           Could not delete the book. Please try again.
         </p>
       )}

@@ -6,7 +6,7 @@ export default function ProtectedRoute() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-cream font-sans text-xl text-ink">
         <p>Loading Booki...</p>
       </div>
     )
