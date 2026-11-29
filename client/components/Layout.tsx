@@ -31,7 +31,7 @@ export default function Layout() {
         </nav>
       </header>
 
-      <main className="flex-1 px-8 pb-20">
+      <main className="flex-1 px-8 pb-20 pt-16">
         <Outlet />
       </main>
 
