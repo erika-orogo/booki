@@ -32,7 +32,7 @@ describe('LandingPage', () => {
     expect(
       screen.getByRole('heading', { name: 'Home for your books' }),
     ).toBeTruthy()
-    expect(screen.getByText(/Books owned, stories loved,/)).toBeTruthy()
+    expect(screen.getByText(/Books you own, stories you've loved,/)).toBeTruthy()
     expect(screen.getByText(/and adventures yet to come/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Log in' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Sign up' })).toBeTruthy()
