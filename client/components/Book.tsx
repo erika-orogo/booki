@@ -20,8 +20,8 @@ function Star({ filled }: { filled: boolean }) {
       viewBox="0 0 24 24"
       aria-hidden="true"
       className="h-8 w-8"
-      fill={filled ? '#eab308' : 'none'}
-      stroke={filled ? '#eab308' : '#1c1a17'}
+      fill={filled ? '#E0B15A' : 'none'}
+      stroke={filled ? '#E0B15A' : '#6B4125'}
       strokeWidth="1.5"
     >
       <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
@@ -50,7 +50,7 @@ export default function Book() {
   }
 
   if (isPending) {
-    return <p className="text-[22px] text-[#6b6357]">Loading...</p>
+    return <p className="text-xl text-ink">Loading...</p>
   }
 
   if (isError || !book) {
@@ -147,7 +147,7 @@ export default function Book() {
               value={book.status}
               onChange={(event) => changeStatus(event.target.value)}
               disabled={updateBook.isPending}
-              className="w-full appearance-none bg-transparent pr-9 text-[24px] text-[#3a342e] outline-none"
+              className="w-full appearance-none bg-transparent pr-9 text-2xl text-ink outline-none"
             >
               {statuses.map((status) => (
                 <option key={status.value} value={status.value}>
@@ -159,7 +159,7 @@ export default function Book() {
               viewBox="0 0 10 6"
               aria-hidden="true"
               className="pointer-events-none absolute right-1 top-1/2 h-[8px] w-[12px] -translate-y-1/2"
-              fill="#3a342e"
+              fill="#6B4125"
             >
               <path d="M0 0h10L5 6z" />
             </svg>
@@ -167,17 +167,17 @@ export default function Book() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-[64px] leading-[1.05]">
+          <h1 className="font-display text-5xl leading-tight text-ink">
             {book.title}
           </h1>
-          <p className="mt-2 text-[36px] text-[#6b6357]">{book.author}</p>
+          <p className="mt-2 text-3xl text-ink/80">{book.author}</p>
 
           {book.status === 'reading' ? (
             <div className="mt-8">
               <div className="flex items-center gap-4">
                 <label
                   htmlFor="current-page"
-                  className="text-[24px] text-[#3a342e]"
+                  className="text-2xl text-ink"
                 >
                   Page you are on:
                 </label>
@@ -206,8 +206,8 @@ export default function Book() {
                   aria-invalid={pageError ? true : undefined}
                   aria-describedby={pageError ? 'page-error' : undefined}
                   placeholder="(Input current page number)"
-                  className={`h-[38px] w-[320px] rounded-full border bg-transparent px-4 text-[20px] text-[#1c1a17] outline-none focus:border-[#6d28d9] ${
-                    pageError ? 'border-[#b91c1c]' : 'border-[#a8a29a]'
+                  className={`h-[38px] w-[320px] rounded-full border bg-pale px-4 text-xl text-ink outline-none focus:border-ink ${
+                    pageError ? 'border-terra' : 'border-gold'
                   }`}
                 />
               </div>
@@ -216,7 +216,7 @@ export default function Book() {
                 <p
                   id="page-error"
                   role="alert"
-                  className="mt-2 text-[20px] text-[#b91c1c]"
+                  className="mt-2 text-xl text-terra"
                 >
                   {pageError}
                 </p>
@@ -225,7 +225,7 @@ export default function Book() {
               {totalPages !== null ? (
                 <>
                   <div
-                    className="mt-4 h-[36px] w-full max-w-[654px] border border-[#1c1a17]"
+                    className="mt-4 h-9 w-full max-w-[654px] border border-ink"
                     role="progressbar"
                     aria-label="Reading progress"
                     aria-valuemin={0}
@@ -233,17 +233,17 @@ export default function Book() {
                     aria-valuenow={progress}
                   >
                     <div
-                      className="h-full bg-[#595959]"
+                      className="h-full bg-terra"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
 
-                  <p className="mt-3 text-[24px] text-[#3a342e]">
+                  <p className="mt-3 text-2xl text-ink">
                     {shownPage} / {totalPages}
                   </p>
                 </>
               ) : (
-                <p className="mt-4 text-[20px] text-[#6b6357]">
+                <p className="mt-4 text-xl text-ink/80">
                   Page count unknown for this edition, so progress can&apos;t be
                   shown.
                 </p>
@@ -253,7 +253,7 @@ export default function Book() {
 
           {isFinished ? (
             <div className="mt-8 flex items-center gap-4">
-              <span className="text-[22px] text-[#1c1a17]">Rating:</span>
+              <span className="text-xl text-ink">Rating:</span>
               <div
                 className="flex gap-2"
                 role="img"
@@ -281,7 +281,7 @@ export default function Book() {
 
           {isFinished ? (
             <label className="mt-8 flex items-start gap-4">
-              <span className="pt-3 text-[22px] text-[#1c1a17]">Review:</span>
+              <span className="pt-3 text-xl text-ink">Review:</span>
               <textarea
                 value={review}
                 onChange={(event) => setReview(event.target.value)}
@@ -294,13 +294,13 @@ export default function Book() {
                   })
                 }}
                 rows={3}
-                className="w-full max-w-xl rounded-2xl border border-[#d6d3d1] bg-white px-4 py-3 text-[18px] text-[#1c1a17] outline-none"
+                className="w-full max-w-xl rounded-2xl border border-gold bg-pale px-4 py-3 text-lg text-ink outline-none"
               />
             </label>
           ) : null}
 
           {updateBook.isError ? (
-            <p className="mt-6 text-[20px] text-[#b91c1c]">
+            <p className="mt-6 text-xl text-terra">
               Could not update the book.
             </p>
           ) : null}
@@ -309,7 +309,7 @@ export default function Book() {
 
       <div className="mt-24 flex items-center justify-end gap-6">
         {deleteBook.isError ? (
-          <p role="alert" className="text-[20px] text-[#b91c1c]">
+          <p role="alert" className="text-xl text-terra">
             Could not delete the book. Please try again.
           </p>
         ) : null}
@@ -321,7 +321,7 @@ export default function Book() {
             })
           }
           disabled={deleteBook.isPending}
-          className="text-[20px] text-[#c0392b] hover:underline disabled:opacity-60"
+          className="text-xl text-terra disabled:opacity-60"
         >
           Delete book
         </button>
