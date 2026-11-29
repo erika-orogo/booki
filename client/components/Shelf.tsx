@@ -1,10 +1,11 @@
 import { useAuth0 } from '@auth0/auth0-react'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 
 import { useBooks } from '../hooks/useBooks.ts'
 import { useDeleteBook } from '../hooks/useDeleteBook.ts'
 import BookCover from './BookCover.tsx'
+import DeleteBookDialog from './DeleteBookDialog.tsx'
 import type { Book } from '../../models/book.ts'
 
 const statusLabels: Record<string, string> = {
@@ -37,20 +38,6 @@ function BookRow({
   onDelete: (id: number) => void
   isDeleting: boolean
 }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-
-  function openDeleteConfirmation() {
-    dialogRef.current?.showModal()
-  }
-
-  function closeDeleteConfirmation() {
-    dialogRef.current?.close()
-  }
-
-  function confirmDelete() {
-    closeDeleteConfirmation()
-    onDelete(book.id)
-  }
   const status = statusLabels[book.status] ?? book.status
   const rating = book.rating ?? 0
   const progress =
@@ -113,51 +100,17 @@ function BookRow({
             <path d="M0 0h10L5 6z" />
           </svg>
         </div>
-        <button
-          type="button"
+
+        <DeleteBookDialog
+          bookTitle={book.title}
+          onConfirm={() => onDelete(book.id)}
+          isDeleting={isDeleting}
           title="Delete book"
-          aria-label={`Delete ${book.title}`}
-          disabled={isDeleting}
-          onClick={openDeleteConfirmation}
+          ariaLabel={`Delete ${book.title}`}
           className="h-10 w-10 shrink-0 text-3xl font-bold text-red-600 hover:text-red-800 disabled:opacity-50"
         >
           &times;
-        </button>
-        <dialog
-          ref={dialogRef}
-          aria-label="Delete book confirmation"
-          className="w-full max-w-md rounded-lg border border-[#a8a29a] bg-[#f5f1e8] p-8 text-[#3a342e] shadow-xl backdrop:bg-black/50"
-        >
-          <h2 className="font-display text-3xl font-bold">Delete book?</h2>
-
-          <p className="mt-4 text-lg">
-            Are you sure you want to delete &quot;{book.title}&quot; from your
-            shelf?
-          </p>
-
-          <p className="mt-2 text-sm text-[#6b6357]">
-            This action cannot be undone.
-          </p>
-
-          <div className="mt-8 flex justify-end gap-4">
-            <button
-              type="button"
-              onClick={closeDeleteConfirmation}
-              className="rounded-full border border-[#a8a29a] px-5 py-2 hover:bg-black/5"
-            >
-              Cancel
-            </button>
-
-            <button
-              type="button"
-              onClick={confirmDelete}
-              disabled={isDeleting}
-              className="rounded-full bg-red-600 px-5 py-2 text-white hover:bg-red-800 disabled:opacity-50"
-            >
-              Delete
-            </button>
-          </div>
-        </dialog>
+        </DeleteBookDialog>
       </div>
     </li>
   )
