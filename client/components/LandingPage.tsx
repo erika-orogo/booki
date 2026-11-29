@@ -21,7 +21,7 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#e9e7e4] font-sans text-[#1c1a17] antialiased">
+    <div className="flex min-h-screen flex-col bg-cream font-sans text-[#1c1a17] antialiased">
       <header className="flex items-start justify-between gap-6 px-8 pt-10">
         <div>
           <p className="font-display text-2xl font-bold uppercase leading-none tracking-[0.14em]">

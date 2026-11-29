@@ -8,7 +8,7 @@ export default function Layout() {
   const { logout } = useAuth0()
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#e9e7e4] font-sans text-[#1c1a17] antialiased">
+    <div className="flex min-h-screen flex-col bg-cream font-sans text-[#1c1a17] antialiased">
       <header className="flex items-center justify-between gap-6 px-11 pb-[60px] pt-6">
         <Link
           to="/shelf"

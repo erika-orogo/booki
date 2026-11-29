@@ -1,3 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  background-color: #f8e7c0;
+  color: #6b4125;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+}
