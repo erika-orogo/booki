@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { useBooks } from '../hooks/useBooks.ts'
 import { useDeleteBook } from '../hooks/useDeleteBook.ts'
 import BookCover from './BookCover.tsx'
+import DeleteBookDialog from './DeleteBookDialog.tsx'
 import type { Book } from '../../models/book.ts'
 
 const statusLabels: Record<string, string> = {
@@ -99,16 +100,17 @@ function BookRow({
             <path d="M0 0h10L5 6z" />
           </svg>
         </div>
-        <button
-          type="button"
+
+        <DeleteBookDialog
+          bookTitle={book.title}
+          onConfirm={() => onDelete(book.id)}
+          isDeleting={isDeleting}
           title="Delete book"
-          aria-label={`Delete ${book.title}`}
-          disabled={isDeleting}
-          onClick={() => onDelete(book.id)}
+          ariaLabel={`Delete ${book.title}`}
           className="h-10 w-10 shrink-0 text-3xl font-bold text-red-600 hover:text-red-800 disabled:opacity-50"
         >
           &times;
-        </button>
+        </DeleteBookDialog>
       </div>
     </li>
   )
