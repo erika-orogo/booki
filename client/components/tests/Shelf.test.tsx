@@ -192,7 +192,6 @@ describe('Shelf', () => {
     await user.click(
       within(dialog).getByRole('button', {
         name: 'Delete',
-        exact: true,
       }),
     )
 
