@@ -1,7 +1,6 @@
 import { createRoutesFromElements, Route } from 'react-router'
 
 import AddBook from './components/AddBook.tsx'
-import App from './components/App.tsx'
 import AuthRedirect from './components/AuthRedirect.tsx'
 import Book from './components/Book.tsx'
 import BookNotFound from './components/BookNotFound.tsx'
@@ -13,7 +12,6 @@ import Shelf from './components/Shelf.tsx'
 export default createRoutesFromElements(
   <>
     <Route index element={<LandingRedirect />} />
-    <Route path="/app" element={<App />} />
     <Route path="/auth/callback" element={<AuthRedirect />} />
     <Route element={<ProtectedRoute />}>
       <Route element={<Layout />}>
