@@ -141,19 +141,29 @@ export function ShelfView({
             Filter by status:
           </label>
 
-          <select
-            id="status-filter"
-            value={statusFilter}
-            onChange={(event) => setStatusFilter(event.target.value)}
-            className="rounded-full border border-gold bg-pale px-4 py-2 text-lg text-ink"
-          >
-            <option value="all">All books</option>
-            {Object.entries(statusLabels).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="status-filter"
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+              className="appearance-none rounded-full border border-gold bg-cream py-2 pl-5 pr-10 text-lg text-ink"
+            >
+              <option value="all">All books</option>
+              {Object.entries(statusLabels).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <svg
+              viewBox="0 0 10 6"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 h-2 w-3 -translate-y-1/2"
+              fill="#6B4125"
+            >
+              <path d="M0 0h10L5 6z" />
+            </svg>
+          </div>
         </div>
       </div>
 
