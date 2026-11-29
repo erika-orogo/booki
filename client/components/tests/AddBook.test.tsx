@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 
 import AddBook from '../AddBook.tsx'
 import { useAddBook } from '../../hooks/useAddBook.ts'
@@ -60,9 +60,19 @@ function mockSearchBooks(overrides: Record<string, unknown> = {}) {
 
 function renderAddBook() {
   render(
-    <MemoryRouter>
-      <AddBook />
+    <MemoryRouter initialEntries={['/books/new']}>
+      <Routes>
+        <Route path="/books/new" element={<AddBook />} />
+        <Route path="/shelf" element={<h1>My Shelf</h1>} />
+      </Routes>
     </MemoryRouter>,
+  )
+}
+
+async function selectWinnie() {
+  await userEvent.type(screen.getByLabelText('Search for a book'), 'Winnie')
+  await userEvent.click(
+    screen.getByRole('button', { name: /Winnie the Pooh/i }),
   )
 }
 
@@ -198,5 +208,31 @@ describe('AddBook', () => {
     renderAddBook()
 
     expect(screen.getByText('Database error. Book was not added.')).toBeTruthy()
+  })
+
+  it('opens the shelf after the book is saved', async () => {
+    mutate.mockImplementation((_book, options) => {
+      options.onSuccess()
+    })
+    renderAddBook()
+
+    await selectWinnie()
+    await userEvent.click(screen.getByRole('button', { name: 'Add to shelf' }))
+
+    expect(screen.getByRole('heading', { name: 'My Shelf' })).toBeTruthy()
+  })
+
+  it('stays on the form when the save fails', async () => {
+    mockAddBook({ isError: true })
+    renderAddBook()
+
+    await selectWinnie()
+    await userEvent.click(screen.getByRole('button', { name: 'Add to shelf' }))
+
+    expect(
+      screen.getByRole('heading', { name: 'A book for the shelf' }),
+    ).toBeTruthy()
+    expect(screen.getByText('Database error. Book was not added.')).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'My Shelf' })).toBeNull()
   })
 })
