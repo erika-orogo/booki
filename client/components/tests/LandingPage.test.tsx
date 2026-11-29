@@ -30,7 +30,7 @@ describe('LandingPage', () => {
     // console.log(screen.getByRole('heading').textContent)
 
     expect(
-      screen.getByRole('heading', { name: 'A home for all your books' }),
+      screen.getByRole('heading', { name: 'A home for all your books.' }),
     ).toBeTruthy()
     expect(
       screen.getByText(

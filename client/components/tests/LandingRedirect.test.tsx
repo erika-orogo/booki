@@ -41,7 +41,7 @@ describe('LandingRedirect', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'A home for all your books',
+        name: 'A home for all your books.',
       }),
     ).toBeTruthy()
   })
