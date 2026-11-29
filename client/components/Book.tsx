@@ -136,7 +136,7 @@ export default function Book() {
   return (
     <article className="flex w-full flex-col">
       <div className="book-row flex gap-9">
-        <div className="flex w-[186px] shrink-0 flex-col gap-9">
+        <div className="flex w-[186px] shrink-0 flex-col items-center gap-9">
           <BookCover book={book} className="book-cover h-[266px] w-[186px]" />
 
           <div className="relative w-fit">
@@ -148,7 +148,7 @@ export default function Book() {
               value={book.status}
               onChange={(event) => changeStatus(event.target.value)}
               disabled={updateBook.isPending}
-              className="w-full appearance-none bg-transparent pr-9 text-2xl text-ink outline-none"
+              className="appearance-none rounded-full border border-gold bg-cream py-2 pl-5 pr-10 text-lg text-ink"
             >
               {statuses.map((status) => (
                 <option key={status.value} value={status.value}>
@@ -159,7 +159,7 @@ export default function Book() {
             <svg
               viewBox="0 0 10 6"
               aria-hidden="true"
-              className="pointer-events-none absolute right-1 top-1/2 h-[8px] w-[12px] -translate-y-1/2"
+              className="pointer-events-none absolute right-4 top-1/2 h-2 w-3 -translate-y-1/2"
               fill="#6B4125"
             >
               <path d="M0 0h10L5 6z" />
