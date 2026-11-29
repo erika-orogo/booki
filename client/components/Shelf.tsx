@@ -86,19 +86,19 @@ function BookRow({
               ))}
             </div>
           ) : null}
+          <span
+            className={`mt-4 inline-block rounded-full px-4 py-1 text-base ${
+              book.status === 'finished'
+                ? 'bg-gold text-ink'
+                : book.status === 'reading'
+                  ? 'bg-terra text-cream'
+                  : 'border border-gold bg-pale text-ink'
+            }`}
+          >
+            {status}
+          </span>
         </div>
 
-        <div className="flex shrink-0 items-start gap-2 pt-3 text-lg text-ink">
-          <span>{status}</span>
-          <svg
-            viewBox="0 0 10 6"
-            aria-hidden="true"
-            className="mt-2 h-[7px] w-[11px]"
-            fill="#6B4125"
-          >
-            <path d="M0 0h10L5 6z" />
-          </svg>
-        </div>
         <button
           type="button"
           title="Delete book"
