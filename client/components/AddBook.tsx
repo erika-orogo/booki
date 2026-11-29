@@ -8,7 +8,7 @@ import { useSearchBooks } from '../hooks/useSearchBooks.ts'
 import { useDebounce } from '../hooks/useDebounce.ts'
 
 const inputClass =
-  'w-full rounded-md border border-[#a8a29a] bg-transparent px-5 py-4 text-[24px] text-[#1c1a17] outline-none focus:border-[#6d28d9]'
+  'w-full rounded-md border border-gold bg-pale px-5 py-4 text-2xl text-ink outline-none focus:border-ink'
 
 export default function AddBook() {
   const [query, setQuery] = useState('')
@@ -48,12 +48,12 @@ export default function AddBook() {
   return (
     <section className="w-full">
       {addBook.isError && (
-        <p className="mb-4 text-[24px] text-[#b91c1c]">
+        <p className="mb-4 text-2xl text-terra">
           Database error. Book was not added.
         </p>
       )}
 
-      <h1 className="font-display text-[60px] font-bold">
+      <h1 className="font-display text-5xl font-bold text-ink">
         A book for the shelf
       </h1>
 
@@ -62,7 +62,7 @@ export default function AddBook() {
         onSubmit={handleSubmit}
       >
         <div className="relative">
-          <label htmlFor="book-search" className="mb-4 block text-[24px]">
+          <label htmlFor="book-search" className="mb-4 block text-2xl text-ink">
             Search for a book
           </label>
 
@@ -79,11 +79,11 @@ export default function AddBook() {
           />
 
           {showResults && (
-            <div className="absolute z-10 mt-2 max-h-96 w-full overflow-y-auto rounded-md border border-[#a8a29a] bg-white shadow-lg">
+            <div className="absolute z-10 mt-2 max-h-96 w-full overflow-y-auto rounded-md border border-gold bg-pale shadow-lg">
               {isFetching ? (
                 <p className="p-4">Searching...</p>
               ) : isError ? (
-                <p className="p-4 text-red-600">Unable to search for books.</p>
+                <p className="p-4 text-terra">Unable to search for books.</p>
               ) : books?.length === 0 ? (
                 <p className="p-4">No books found.</p>
               ) : (
@@ -92,7 +92,7 @@ export default function AddBook() {
                     key={book.google_books_id}
                     type="button"
                     onClick={() => handleSelect(book)}
-                    className="flex w-full items-center gap-4 border-b p-4 text-left hover:bg-purple-50"
+                    className="flex w-full items-center gap-4 border-b border-gold/60 p-4 text-left text-ink hover:bg-cream"
                   >
                     {book.cover_url ? (
                       <img
@@ -101,14 +101,14 @@ export default function AddBook() {
                         className="h-20 w-14 rounded object-contain"
                       />
                     ) : (
-                      <div className="flex h-20 w-14 items-center justify-center rounded bg-gray-200 text-xs">
+                      <div className="flex h-20 w-14 items-center justify-center rounded bg-cream text-xs text-ink">
                         No cover
                       </div>
                     )}
 
                     <div>
                       <p className="font-semibold">{book.title}</p>
-                      <p className="text-sm text-gray-600">{book.author}</p>
+                      <p className="text-sm text-ink/80">{book.author}</p>
                     </div>
                   </button>
                 ))
@@ -118,7 +118,7 @@ export default function AddBook() {
         </div>
 
         {selectedBook && (
-          <div className="flex items-center gap-6 rounded-md border p-5">
+          <div className="flex items-center gap-6 rounded-md border border-gold bg-pale p-5 text-ink">
             {selectedBook.cover_url && (
               <img
                 src={selectedBook.cover_url}
@@ -128,7 +128,7 @@ export default function AddBook() {
             )}
 
             <div>
-              <h2 className="text-2xl font-bold">{selectedBook.title}</h2>
+              <h2 className="font-display text-2xl font-bold">{selectedBook.title}</h2>
               <p>{selectedBook.author}</p>
               {selectedBook.total_pages !== null && (
                 <p>{selectedBook.total_pages} pages</p>
@@ -140,7 +140,7 @@ export default function AddBook() {
         <button
           type="submit"
           disabled={!selectedBook || addBook.isPending}
-          className="mt-10 w-fit rounded-full bg-[#6631d7] px-10 py-4 text-[24px] font-medium text-white transition-colors hover:bg-[#5b21b6] disabled:opacity-60"
+          className="mt-10 w-fit rounded-full bg-terra px-10 py-4 text-2xl font-medium text-cream disabled:opacity-60"
         >
           {addBook.isPending ? 'Adding...' : 'Add to shelf'}
         </button>
