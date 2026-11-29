@@ -7,6 +7,7 @@ import { useUpdateBook } from '../hooks/useUpdateBook.ts'
 import { useUpdateFinishedBook } from '../hooks/useUpdateFinishedBook.ts'
 import BookCover from './BookCover.tsx'
 import BookNotFound from './BookNotFound.tsx'
+import DeleteBookDialog from './DeleteBookDialog.tsx'
 
 const statuses = [
   { value: 'wishlist', label: 'Wishlist' },
@@ -313,18 +314,19 @@ export default function Book() {
             Could not delete the book. Please try again.
           </p>
         ) : null}
-        <button
-          type="button"
-          onClick={() =>
+
+        <DeleteBookDialog
+          bookTitle={book.title}
+          onConfirm={() =>
             deleteBook.mutate(book.id, {
               onSuccess: () => navigate('/shelf'),
             })
           }
-          disabled={deleteBook.isPending}
+          isDeleting={deleteBook.isPending}
           className="text-[20px] text-[#c0392b] hover:underline disabled:opacity-60"
         >
           Delete book
-        </button>
+        </DeleteBookDialog>
       </div>
     </article>
   )
