@@ -37,7 +37,12 @@ export default {
     client: 'sqlite3',
     useNullAsDefault: true,
     connection: {
-      filename: process.env.DATABASE_PATH || './prod.sqlite3',
+      filename:
+        process.env.DATABASE_PATH ||
+        Path.resolve(process.cwd(), 'prod.sqlite3'),
+    },
+    migrations: {
+      directory: Path.join(__dirname, 'migrations'),
     },
     pool: {
       afterCreate: (conn, cb) => conn.run('PRAGMA foreign_keys = ON', cb),
