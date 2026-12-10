@@ -7,8 +7,9 @@ import { useAddBook } from '../hooks/useAddBook.ts'
 import { useSearchBooks } from '../hooks/useSearchBooks.ts'
 import { useDebounce } from '../hooks/useDebounce.ts'
 
+// Deeper than gold so the field edge clears 3:1 on the pale background.
 const inputClass =
-  'w-full rounded-md border border-gold bg-pale px-5 py-4 text-2xl text-ink outline-none focus:border-ink'
+  'w-full rounded-md border border-[#8C6A2E] bg-pale px-5 py-4 text-2xl text-ink outline-none focus:border-ink'
 
 export default function AddBook() {
   const [query, setQuery] = useState('')
