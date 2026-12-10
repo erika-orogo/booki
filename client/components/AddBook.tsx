@@ -48,7 +48,7 @@ export default function AddBook() {
   return (
     <section className="w-full">
       {addBook.isError && (
-        <p className="mb-4 text-2xl text-terra">
+        <p className="mb-4 text-2xl text-[#9A4E3C]">
           Database error. Book was not added.
         </p>
       )}
@@ -83,7 +83,7 @@ export default function AddBook() {
               {isFetching ? (
                 <p className="p-4">Searching...</p>
               ) : isError ? (
-                <p className="p-4 text-terra">Unable to search for books.</p>
+                <p className="p-4 text-[#9A4E3C]">Unable to search for books.</p>
               ) : books?.length === 0 ? (
                 <p className="p-4">No books found.</p>
               ) : (
