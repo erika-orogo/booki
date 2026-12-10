@@ -140,7 +140,8 @@ export default function AddBook() {
         <button
           type="submit"
           disabled={!selectedBook || addBook.isPending}
-          className="mt-10 w-fit rounded-full bg-terra px-10 py-4 text-2xl font-medium text-cream disabled:opacity-60"
+          // Same darker terracotta as Sign up so cream text clears contrast.
+          className="mt-10 w-fit rounded-full bg-[#9A4E3C] px-10 py-4 text-2xl font-medium text-cream disabled:opacity-60"
         >
           {addBook.isPending ? 'Adding...' : 'Add to shelf'}
         </button>
