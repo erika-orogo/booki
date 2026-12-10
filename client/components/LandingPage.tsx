@@ -47,7 +47,7 @@ export default function LandingPage() {
 
       <main className="relative">
         <img
-          src="/landing-extended.jpg"
+          src="/landing-extended.webp"
           alt="A garden of books under an arch"
           className="block w-full"
         />
