@@ -37,7 +37,8 @@ export default function LandingPage() {
             type="button"
             onClick={handleSignUp}
             disabled={isLoading}
-            className="rounded-full bg-terra px-5 py-2 text-cream disabled:opacity-50"
+            // Darker than terra so cream text clears 4.5:1.
+            className="rounded-full bg-[#9A4E3C] px-5 py-2 text-cream disabled:opacity-50"
           >
             Sign up
           </button>
