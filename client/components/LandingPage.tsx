@@ -45,7 +45,11 @@ export default function LandingPage() {
       </header>
 
       <main className="relative">
-        <img src="/landing-extended.jpg" alt="" className="block w-full" />
+        <img
+          src="/landing-extended.jpg"
+          alt="A garden of books under an arch"
+          className="block w-full"
+        />
         <div className="absolute inset-x-0 top-0 px-[4vw] pt-[3.5vw] text-center">
           <h1 className="whitespace-nowrap font-display text-[5.4vw] leading-tight [text-shadow:0_0_2px_#F8E7C0,0_1px_1px_#6B4125]">
             Home for your books
