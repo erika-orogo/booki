@@ -93,7 +93,7 @@ export default function AddBook() {
                     key={book.google_books_id}
                     type="button"
                     onClick={() => handleSelect(book)}
-                    className="flex w-full items-center gap-4 border-b border-gold/60 p-4 text-left text-ink hover:bg-cream"
+                    className="flex w-full items-center gap-4 border-b border-gold/60 p-4 text-left text-ink hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   >
                     {book.cover_url ? (
                       <img
@@ -142,7 +142,7 @@ export default function AddBook() {
           type="submit"
           disabled={!selectedBook || addBook.isPending}
           // Same darker terracotta as Sign up so cream text clears contrast.
-          className="mt-10 w-fit rounded-full bg-[#9A4E3C] px-10 py-4 text-2xl font-medium text-cream disabled:opacity-60"
+          className="mt-10 w-fit rounded-full bg-[#9A4E3C] px-10 py-4 text-2xl font-medium text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-60"
         >
           {addBook.isPending ? 'Adding...' : 'Add to shelf'}
         </button>
