@@ -6,27 +6,13 @@ import { useBooks } from '../hooks/useBooks.ts'
 import { useDeleteBook } from '../hooks/useDeleteBook.ts'
 import BookCover from './BookCover.tsx'
 import DeleteBookDialog from './DeleteBookDialog.tsx'
+import { SelectChevron, Star } from './Icons.tsx'
 import type { Book } from '../../models/book.ts'
 
 const statusLabels: Record<string, string> = {
   wishlist: 'Wishlist',
   reading: 'Reading',
   finished: 'Finished',
-}
-
-function Star({ filled }: { filled: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-9 w-9"
-      fill={filled ? '#E0B15A' : 'none'}
-      stroke={filled ? '#E0B15A' : '#6B4125'}
-      strokeWidth="1.5"
-    >
-      <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
-    </svg>
-  )
 }
 
 function BookRow({
@@ -83,7 +69,7 @@ function BookRow({
               aria-label={`Rated ${rating} out of 5`}
             >
               {[1, 2, 3, 4, 5].map((value) => (
-                <Star key={value} filled={value <= rating} />
+                <Star key={value} filled={value <= rating} className="h-9 w-9" />
               ))}
             </div>
           ) : null}
@@ -155,14 +141,7 @@ export function ShelfView({
                 </option>
               ))}
             </select>
-            <svg
-              viewBox="0 0 10 6"
-              aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-2 w-3 -translate-y-1/2"
-              fill="#6B4125"
-            >
-              <path d="M0 0h10L5 6z" />
-            </svg>
+            <SelectChevron />
           </div>
         </div>
       </div>
