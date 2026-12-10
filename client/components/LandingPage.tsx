@@ -29,7 +29,7 @@ export default function LandingPage() {
             type="button"
             onClick={handleLogin}
             disabled={isLoading}
-            className="disabled:opacity-50"
+            className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50"
           >
             Log in
           </button>
@@ -38,7 +38,7 @@ export default function LandingPage() {
             onClick={handleSignUp}
             disabled={isLoading}
             // Darker than terra so cream text clears 4.5:1.
-            className="rounded-full bg-[#9A4E3C] px-5 py-2 text-cream disabled:opacity-50"
+            className="rounded-full bg-[#9A4E3C] px-5 py-2 text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50"
           >
             Sign up
           </button>
