@@ -4,6 +4,8 @@ Booki is a full-stack web app for building your own digital bookshelf. You can s
 
 It was our final group project at Dev Academy Aotearoa, and I was the product owner.
 
+**Live site:** [booki-nfvy.onrender.com](https://booki-nfvy.onrender.com/) (it may take a minute to wake up)
+
 ## Features
 - Secure sign-up and sign-in with Auth0
 - A personal bookshelf that only you can see
