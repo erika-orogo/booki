@@ -29,7 +29,7 @@ export default function LandingPage() {
             type="button"
             onClick={handleLogin}
             disabled={isLoading}
-            className="disabled:opacity-50"
+            className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50"
           >
             Log in
           </button>
@@ -37,7 +37,8 @@ export default function LandingPage() {
             type="button"
             onClick={handleSignUp}
             disabled={isLoading}
-            className="rounded-full bg-terra px-5 py-2 text-cream disabled:opacity-50"
+            // Darker than terra so cream text clears 4.5:1.
+            className="rounded-full bg-[#9A4E3C] px-5 py-2 text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50"
           >
             Sign up
           </button>
@@ -45,7 +46,11 @@ export default function LandingPage() {
       </header>
 
       <main className="relative">
-        <img src="/landing-extended.jpg" alt="" className="block w-full" />
+        <img
+          src="/landing-extended.webp"
+          alt="A garden of books under an arch"
+          className="block w-full"
+        />
         <div className="absolute inset-x-0 top-0 px-[4vw] pt-[3.5vw] text-center">
           <h1 className="whitespace-nowrap font-display text-[5.4vw] leading-tight [text-shadow:0_0_2px_#F8E7C0,0_1px_1px_#6B4125]">
             Home for your books

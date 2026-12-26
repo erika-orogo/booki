@@ -7,8 +7,9 @@ import { useAddBook } from '../hooks/useAddBook.ts'
 import { useSearchBooks } from '../hooks/useSearchBooks.ts'
 import { useDebounce } from '../hooks/useDebounce.ts'
 
+// Deeper than gold so the field edge clears 3:1 on the pale background.
 const inputClass =
-  'w-full rounded-md border border-gold bg-pale px-5 py-4 text-2xl text-ink outline-none focus:border-ink'
+  'w-full rounded-md border border-[#8C6A2E] bg-pale px-5 py-4 text-2xl text-ink outline-none focus:border-ink'
 
 export default function AddBook() {
   const [query, setQuery] = useState('')
@@ -48,7 +49,7 @@ export default function AddBook() {
   return (
     <section className="w-full">
       {addBook.isError && (
-        <p className="mb-4 text-2xl text-terra">
+        <p className="mb-4 text-2xl text-[#9A4E3C]">
           Database error. Book was not added.
         </p>
       )}
@@ -83,7 +84,7 @@ export default function AddBook() {
               {isFetching ? (
                 <p className="p-4">Searching...</p>
               ) : isError ? (
-                <p className="p-4 text-terra">Unable to search for books.</p>
+                <p className="p-4 text-[#9A4E3C]">Unable to search for books.</p>
               ) : books?.length === 0 ? (
                 <p className="p-4">No books found.</p>
               ) : (
@@ -92,7 +93,7 @@ export default function AddBook() {
                     key={book.google_books_id}
                     type="button"
                     onClick={() => handleSelect(book)}
-                    className="flex w-full items-center gap-4 border-b border-gold/60 p-4 text-left text-ink hover:bg-cream"
+                    className="flex w-full items-center gap-4 border-b border-gold/60 p-4 text-left text-ink hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   >
                     {book.cover_url ? (
                       <img
@@ -140,7 +141,8 @@ export default function AddBook() {
         <button
           type="submit"
           disabled={!selectedBook || addBook.isPending}
-          className="mt-10 w-fit rounded-full bg-terra px-10 py-4 text-2xl font-medium text-cream disabled:opacity-60"
+          // Same darker terracotta as Sign up so cream text clears contrast.
+          className="mt-10 w-fit rounded-full bg-[#9A4E3C] px-10 py-4 text-2xl font-medium text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-60"
         >
           {addBook.isPending ? 'Adding...' : 'Add to shelf'}
         </button>

@@ -8,27 +8,13 @@ import { useUpdateFinishedBook } from '../hooks/useUpdateFinishedBook.ts'
 import BookCover from './BookCover.tsx'
 import BookNotFound from './BookNotFound.tsx'
 import DeleteBookDialog from './DeleteBookDialog.tsx'
+import { SelectChevron, Star } from './Icons.tsx'
 
 const statuses = [
   { value: 'wishlist', label: 'Wishlist' },
   { value: 'reading', label: 'Reading' },
   { value: 'finished', label: 'Finished' },
 ]
-
-function Star({ filled }: { filled: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-8 w-8"
-      fill={filled ? '#E0B15A' : 'none'}
-      stroke={filled ? '#E0B15A' : '#6B4125'}
-      strokeWidth="1.5"
-    >
-      <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
-    </svg>
-  )
-}
 
 export default function Book() {
   const { id } = useParams()
@@ -156,14 +142,7 @@ export default function Book() {
                 </option>
               ))}
             </select>
-            <svg
-              viewBox="0 0 10 6"
-              aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-2 w-3 -translate-y-1/2"
-              fill="#6B4125"
-            >
-              <path d="M0 0h10L5 6z" />
-            </svg>
+            <SelectChevron />
           </div>
         </div>
 
@@ -273,7 +252,7 @@ export default function Book() {
                       })
                     }
                   >
-                    <Star filled={value <= rating} />
+                    <Star filled={value <= rating} className="h-8 w-8" />
                   </button>
                 ))}
               </div>
